@@ -10,8 +10,7 @@ export const CONTACT_EMAIL = "haziqsyed211@gmail.com";
 
 export function getWhatsAppUrl(customText?: string): string {
   const message =
-    customText ??
-    "Hi Haziq! I'm interested in ordering AI UGC video ads for my brand. Can we discuss details?";
+    customText ?? "Hi Syed, I'd like to hire you to make AI UGC ads for my brand.";
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
@@ -110,7 +109,7 @@ export const WORK_ITEMS: readonly WorkItem[] = [
     brand: "Glow Lab",
     subtitle: "Skincare testimonial ad",
     adType: "Testimonial",
-    duration: "0:24",
+    duration: "0:10",
     hookNote: "First-3-second skin-texture close-up + authentic routine review.",
     videoUrl: glowLabVideo.url,
   },
@@ -119,7 +118,7 @@ export const WORK_ITEMS: readonly WorkItem[] = [
     brand: "Stride.co",
     subtitle: "Sneaker unboxing ad",
     adType: "Unboxing",
-    duration: "0:19",
+    duration: "0:10",
     hookNote: "Crisp ASMR box reveal with on-foot comfort breakdown.",
     videoUrl: strideVideo.url,
   },
@@ -128,7 +127,7 @@ export const WORK_ITEMS: readonly WorkItem[] = [
     brand: "Pennywise",
     subtitle: "Budget app review & demo ad",
     adType: "App Demo",
-    duration: "0:28",
+    duration: "0:10",
     hookNote: "Relatable paycheck hook transitioning into live app walkthrough.",
     videoUrl: pennywiseVideo.url,
   },
@@ -137,7 +136,7 @@ export const WORK_ITEMS: readonly WorkItem[] = [
     brand: "Fuel Up",
     subtitle: "Protein shake problem-solution ad",
     adType: "Problem-Solution",
-    duration: "0:22",
+    duration: "0:10",
     hookNote: "Chalky shake frustration solved with smooth post-workout mix.",
     videoUrl: fuelUpVideo.url,
   },
@@ -146,7 +145,7 @@ export const WORK_ITEMS: readonly WorkItem[] = [
     brand: "Forge Studio",
     subtitle: "Leather bomber jacket ad",
     adType: "Unboxing",
-    duration: "0:21",
+    duration: "0:10",
     hookNote: "Tactile leather reveal and fit check built for TikTok & Reels.",
     videoUrl: forgeStudioVideo.url,
   },
@@ -155,7 +154,7 @@ export const WORK_ITEMS: readonly WorkItem[] = [
     brand: "Skincare Brands",
     subtitle: "CC cream minis ad",
     adType: "Testimonial",
-    duration: "0:26",
+    duration: "0:10",
     hookNote: "Travel-size shade match testimonial with natural-light finish.",
     videoUrl: ccCreamVideo.url,
   },

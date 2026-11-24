@@ -9,6 +9,7 @@ export function Contact() {
   const sendContact = useServerFn(submitContactForm);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
+  const [brand, setBrand] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -33,6 +34,7 @@ export function Contact() {
       setSent(true);
       setFirstName("");
       setLastName("");
+      setBrand("");
       setEmail("");
       setMessage("");
     } catch (err) {
@@ -152,22 +154,40 @@ export function Contact() {
                 </div>
               </div>
 
-              <div>
-                <label
-                  htmlFor="contact-email"
-                  className="block text-xs font-medium text-muted-foreground"
-                >
-                  Email <span className="text-primary">*</span>
-                </label>
-                <input
-                  id="contact-email"
-                  type="email"
-                  required
-                  autoComplete="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className={inputClass}
-                />
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="contact-brand"
+                    className="block text-xs font-medium text-muted-foreground"
+                  >
+                    Brand
+                  </label>
+                  <input
+                    id="contact-brand"
+                    type="text"
+                    autoComplete="organization"
+                    value={brand}
+                    onChange={(e) => setBrand(e.target.value)}
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="block text-xs font-medium text-muted-foreground"
+                  >
+                    Email <span className="text-primary">*</span>
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className={inputClass}
+                  />
+                </div>
               </div>
 
               <div>
@@ -192,7 +212,22 @@ export function Contact() {
                 </p>
               )}
 
-              <div className="flex justify-end">
+              <div className="flex flex-wrap justify-end gap-3">
+                <motion.a
+                  href={getWhatsAppUrl(
+                    `Hi Syed! I'm ${[firstName, lastName].filter(Boolean).join(" ") || "a brand owner"}${
+                      brand.trim() ? ` from ${brand.trim()}` : ""
+                    }. ${message.trim() || "I'd like to hire you to make AI UGC ads for my brand."}`,
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="inline-flex min-w-[140px] items-center justify-center gap-2 rounded-2xl border border-primary/40 bg-primary/10 px-7 py-3.5 text-sm font-semibold text-primary transition-colors hover:bg-primary/15"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  Send on WhatsApp
+                </motion.a>
                 <motion.button
                   type="submit"
                   disabled={submitting}

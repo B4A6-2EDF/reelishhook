@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
-import { NAV_ITEMS, getWhatsAppUrl } from "@/data/portfolio";
+import { NAV_ITEMS } from "@/data/portfolio";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export function Navbar() {
   const [activeSection, setActiveSection] = useState<string>("home");
@@ -91,17 +92,10 @@ export function Navbar() {
           </div>
 
           <div className="flex items-center gap-2">
-            <motion.a
-              href={getWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.97 }}
-              className="lime-cta inline-flex items-center gap-1.5 rounded-2xl px-4 py-2.5 text-sm font-semibold"
-            >
+            <WhatsAppButton className="lime-cta inline-flex items-center gap-1.5 rounded-2xl px-4 py-2.5 text-sm font-semibold">
               Hire Me
               <ArrowUpRight className="h-4 w-4" />
-            </motion.a>
+            </WhatsAppButton>
 
             <button
               type="button"

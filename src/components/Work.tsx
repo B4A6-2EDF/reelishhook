@@ -1,13 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play, X, ArrowUpRight } from "lucide-react";
-import {
-  AD_TYPE_FILTERS,
-  WORK_ITEMS,
-  getWhatsAppUrl,
-  type AdType,
-  type WorkItem,
-} from "@/data/portfolio";
+import { AD_TYPE_FILTERS, WORK_ITEMS, type AdType, type WorkItem } from "@/data/portfolio";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 function WorkCard({ item, onOpen }: { item: WorkItem; onOpen: (item: WorkItem) => void }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -200,17 +195,15 @@ export function Work() {
                 />
               </div>
 
-              <a
-                href={getWhatsAppUrl(
-                  `Hi Haziq! I'd like a ${selectedItem.adType} ad similar to ${selectedItem.brand}.`,
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="lime-cta mt-5 flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-sm font-semibold"
-              >
-                Order a similar ad on WhatsApp
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
+              <div className="mt-5 flex w-full flex-col items-center">
+                <WhatsAppButton
+                  text={`Hi Syed! I'd like a ${selectedItem.adType} ad similar to ${selectedItem.brand}.`}
+                  className="lime-cta flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-sm font-semibold"
+                >
+                  Order a similar ad on WhatsApp
+                  <ArrowUpRight className="h-4 w-4" />
+                </WhatsAppButton>
+              </div>
             </motion.div>
           </motion.div>
         )}
