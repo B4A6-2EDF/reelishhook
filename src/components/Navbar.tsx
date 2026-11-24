@@ -65,7 +65,7 @@ export function Navbar() {
             className="nav-tile flex items-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-semibold tracking-tight text-foreground transition-colors hover:border-primary/40"
           >
             <span className="h-2 w-2 rounded-full bg-primary" />
-            <span className="font-display">Haziq</span>
+            <span className="font-display">Syed Haziq</span>
           </motion.button>
 
           <div className="hidden items-center gap-2 md:flex">
