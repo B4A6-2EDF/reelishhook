@@ -7,6 +7,7 @@ import ccCreamVideo from "@/assets/skincare_cc_cream_minis.mp4.asset.json";
 
 export const WHATSAPP_NUMBER = "923360262204";
 export const CONTACT_EMAIL = "haziqsyed211@gmail.com";
+export const WEB3FORMS_ACCESS_KEY = "[YOUR_ACCESS_KEY]";
 
 export function getWhatsAppUrl(customText?: string): string {
   const message =
