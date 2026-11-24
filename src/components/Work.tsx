@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Play, X, ArrowUpRight, Film } from "lucide-react";
+import { Play, X, ArrowUpRight } from "lucide-react";
 import {
   AD_TYPE_FILTERS,
   WORK_ITEMS,
@@ -8,6 +8,76 @@ import {
   type AdType,
   type WorkItem,
 } from "@/data/portfolio";
+
+function WorkCard({ item, onOpen }: { item: WorkItem; onOpen: (item: WorkItem) => void }) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  const handlePointerEnter = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.play().catch(() => {});
+  };
+
+  const handlePointerLeave = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.pause();
+    video.currentTime = 0;
+  };
+
+  return (
+    <motion.button
+      layout
+      type="button"
+      initial={{ opacity: 0, scale: 0.96 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.94 }}
+      transition={{ duration: 0.35 }}
+      onClick={() => onOpen(item)}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
+      aria-label={`Play ${item.brand} ${item.adType} video`}
+      className="bento-tile group relative flex aspect-[9/16] flex-col justify-between overflow-hidden rounded-3xl p-5 text-left"
+    >
+      <video
+        ref={videoRef}
+        src={`${item.videoUrl}#t=0.1`}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-background/45"
+      />
+
+      <div className="relative z-10 flex items-center justify-between gap-2">
+        <span className="lime-chip rounded-full bg-background/75 px-3 py-1 text-[11px] font-medium backdrop-blur-md">
+          {item.adType}
+        </span>
+        <span className="rounded-full border border-border bg-background/75 px-2.5 py-1 text-[11px] font-medium text-foreground backdrop-blur-md">
+          {item.duration}
+        </span>
+      </div>
+
+      <div className="relative z-10 flex items-center justify-center">
+        <motion.div
+          whileHover={{ scale: 1.12 }}
+          className="flex h-16 w-16 items-center justify-center rounded-full border border-primary/50 bg-background/65 text-primary backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground"
+        >
+          <Play className="ml-0.5 h-6 w-6 fill-current" />
+        </motion.div>
+      </div>
+
+      <div className="relative z-10">
+        <h3 className="text-xl font-bold tracking-tight text-foreground">{item.brand}</h3>
+        <p className="mt-1 text-sm font-light text-muted-foreground">{item.subtitle}</p>
+      </div>
+    </motion.button>
+  );
+}
 
 export function Work() {
   const [activeFilter, setActiveFilter] = useState<"All" | AdType>("All");
@@ -70,56 +140,7 @@ export function Work() {
         <motion.div layout className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {filteredItems.map((item) => (
-              <motion.button
-                key={item.id}
-                layout
-                type="button"
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.94 }}
-                transition={{ duration: 0.35 }}
-                onClick={() => setSelectedItem(item)}
-                aria-label={`Open ${item.brand} ${item.adType} preview`}
-                className="bento-tile group relative flex aspect-[9/16] flex-col justify-between overflow-hidden rounded-3xl p-5 text-left"
-              >
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,oklch(0.915_0.235_126.5/10%),transparent_60%)] transition-transform duration-500 group-hover:scale-110"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-3 rounded-2xl border border-dashed border-border/80 transition-colors duration-300 group-hover:border-primary/35"
-                />
-
-                <div className="relative z-10 flex items-center justify-between gap-2">
-                  <span className="lime-chip rounded-full px-3 py-1 text-[11px] font-medium">
-                    {item.adType}
-                  </span>
-                  <span className="rounded-full border border-border bg-background/80 px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
-                    {item.duration}
-                  </span>
-                </div>
-
-                <div className="relative z-10 flex flex-col items-center justify-center gap-3">
-                  <motion.div
-                    whileHover={{ scale: 1.12 }}
-                    className="flex h-16 w-16 items-center justify-center rounded-full border border-primary/40 bg-primary/12 text-primary transition-all duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground"
-                  >
-                    <Play className="ml-0.5 h-6 w-6 fill-current" />
-                  </motion.div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                    <Film className="h-3.5 w-3.5 text-primary/80" />
-                    9:16 reel slot ready
-                  </span>
-                </div>
-
-                <div className="relative z-10">
-                  <h3 className="text-xl font-bold tracking-tight text-foreground">
-                    {item.brand}
-                  </h3>
-                  <p className="mt-1 text-sm font-light text-muted-foreground">{item.subtitle}</p>
-                </div>
-              </motion.button>
+              <WorkCard key={item.id} item={item} onOpen={setSelectedItem} />
             ))}
           </AnimatePresence>
         </motion.div>
@@ -168,16 +189,15 @@ export function Work() {
                 </button>
               </div>
 
-              <div className="mt-5 flex aspect-[9/12] flex-col items-center justify-center rounded-2xl border border-dashed border-primary/30 bg-background/60 p-6 text-center">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full border border-primary/35 bg-primary/12 text-primary">
-                  <Film className="h-6 w-6" />
-                </div>
-                <p className="mt-4 font-display text-base font-semibold text-foreground">
-                  Ready for your real 9:16 video
-                </p>
-                <p className="mt-2 max-w-xs text-xs leading-relaxed text-muted-foreground">
-                  {selectedItem.hookNote}
-                </p>
+              <div className="mt-5 overflow-hidden rounded-2xl border border-border bg-background">
+                <video
+                  key={selectedItem.id}
+                  src={selectedItem.videoUrl}
+                  controls
+                  autoPlay
+                  playsInline
+                  className="max-h-[62vh] w-full aspect-[9/16] object-cover"
+                />
               </div>
 
               <a

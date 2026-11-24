@@ -1,4 +1,12 @@
+import glowLabVideo from "@/assets/glow_lab_serum.mp4.asset.json";
+import strideVideo from "@/assets/stride_sneaker_unboxing.mp4.asset.json";
+import pennywiseVideo from "@/assets/pennywise_budget_review.mp4.asset.json";
+import fuelUpVideo from "@/assets/fuel_up_protein_shake.mp4.asset.json";
+import forgeStudioVideo from "@/assets/forge_studio_leather_jacket.mp4.asset.json";
+import ccCreamVideo from "@/assets/skincare_cc_cream_minis.mp4.asset.json";
+
 export const WHATSAPP_NUMBER = "923360262204";
+export const CONTACT_EMAIL = "haziqsyed211@gmail.com";
 
 export function getWhatsAppUrl(customText?: string): string {
   const message =
@@ -12,6 +20,7 @@ export const NAV_ITEMS = [
   { id: "about", label: "About" },
   { id: "services", label: "Services" },
   { id: "work", label: "Work" },
+  { id: "contact", label: "Contact" },
 ] as const;
 
 export const TRUST_ITEMS = [
@@ -92,6 +101,7 @@ export interface WorkItem {
   adType: AdType;
   duration: string;
   hookNote: string;
+  videoUrl: string;
 }
 
 export const WORK_ITEMS: readonly WorkItem[] = [
@@ -102,6 +112,7 @@ export const WORK_ITEMS: readonly WorkItem[] = [
     adType: "Testimonial",
     duration: "0:24",
     hookNote: "First-3-second skin-texture close-up + authentic routine review.",
+    videoUrl: glowLabVideo.url,
   },
   {
     id: "stride-co",
@@ -110,6 +121,7 @@ export const WORK_ITEMS: readonly WorkItem[] = [
     adType: "Unboxing",
     duration: "0:19",
     hookNote: "Crisp ASMR box reveal with on-foot comfort breakdown.",
+    videoUrl: strideVideo.url,
   },
   {
     id: "pennywise",
@@ -118,6 +130,7 @@ export const WORK_ITEMS: readonly WorkItem[] = [
     adType: "App Demo",
     duration: "0:28",
     hookNote: "Relatable paycheck hook transitioning into live app walkthrough.",
+    videoUrl: pennywiseVideo.url,
   },
   {
     id: "fuel-up",
@@ -126,6 +139,7 @@ export const WORK_ITEMS: readonly WorkItem[] = [
     adType: "Problem-Solution",
     duration: "0:22",
     hookNote: "Chalky shake frustration solved with smooth post-workout mix.",
+    videoUrl: fuelUpVideo.url,
   },
   {
     id: "forge-studio",
@@ -134,6 +148,7 @@ export const WORK_ITEMS: readonly WorkItem[] = [
     adType: "Unboxing",
     duration: "0:21",
     hookNote: "Tactile leather reveal and fit check built for TikTok & Reels.",
+    videoUrl: forgeStudioVideo.url,
   },
   {
     id: "skincare-brands",
@@ -142,6 +157,7 @@ export const WORK_ITEMS: readonly WorkItem[] = [
     adType: "Testimonial",
     duration: "0:26",
     hookNote: "Travel-size shade match testimonial with natural-light finish.",
+    videoUrl: ccCreamVideo.url,
   },
 ];
 

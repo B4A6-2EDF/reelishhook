@@ -1,11 +1,9 @@
-import { Instagram, Youtube, MessageCircle, Mail } from "lucide-react";
-import { getWhatsAppUrl } from "@/data/portfolio";
+import { MessageCircle, Mail } from "lucide-react";
+import { CONTACT_EMAIL, getWhatsAppUrl } from "@/data/portfolio";
 
 const SOCIAL_LINKS = [
   { label: "WhatsApp", href: getWhatsAppUrl(), icon: MessageCircle },
-  { label: "Instagram", href: "https://instagram.com", icon: Instagram },
-  { label: "YouTube", href: "https://youtube.com", icon: Youtube },
-  { label: "Email", href: "mailto:hello@haziq.studio", icon: Mail },
+  { label: "Email", href: `mailto:${CONTACT_EMAIL}`, icon: Mail },
 ] as const;
 
 export function Footer() {

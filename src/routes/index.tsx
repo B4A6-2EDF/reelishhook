@@ -5,6 +5,7 @@ import { About } from "@/components/About";
 import { Services } from "@/components/Services";
 import { Work } from "@/components/Work";
 import { HowItWorks } from "@/components/HowItWorks";
+import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 
 // The home route ships no og:image, so serve-time hosting can inject the
@@ -41,6 +42,7 @@ function Index() {
         <Services />
         <Work />
         <HowItWorks />
+        <Contact />
       </main>
       <Footer />
     </div>
