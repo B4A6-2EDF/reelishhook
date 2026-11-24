@@ -154,7 +154,7 @@ export function Hero() {
           transition={{ duration: 0.55 }}
           className="text-sm font-medium tracking-[0.28em] text-muted-foreground uppercase"
         >
-          Haziq
+          SYED HAZIQ
         </motion.p>
 
         <motion.h1
