@@ -1,4 +1,5 @@
 import { MessageCircle, Mail } from "lucide-react";
+import netlifyMark from "@/assets/netlify-mark.png";
 import { CONTACT_EMAIL, getWhatsAppUrl } from "@/data/portfolio";
 
 const SOCIAL_LINKS = [
@@ -17,6 +18,15 @@ export function Footer() {
         </div>
 
         <div className="flex items-center gap-2.5">
+          <a
+            href="https://www.netlify.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bento-tile inline-flex h-10 items-center gap-2 rounded-2xl px-3 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          >
+            <img src={netlifyMark} alt="" width={18} height={18} className="object-contain" />
+            Built with Netlify
+          </a>
           {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => (
             <a
               key={label}
