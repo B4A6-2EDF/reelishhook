@@ -1,0 +1,5 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+# Nitro's Netlify preset writes the public assets and routing files here.
+publish = "dist"
